@@ -50,6 +50,26 @@ func TestGit(t *testing.T) {
 			},
 		},
 		{
+			name:       "refarg with escaping subdir",
+			st:         Git("github.com/foo/bar.git", "ref:../../subdir"),
+			identifier: "git://github.com/foo/bar.git#ref:subdir",
+			attrs: map[string]string{
+				"git.authheadersecret": "GIT_AUTH_HEADER",
+				"git.authtokensecret":  "GIT_AUTH_TOKEN",
+				"git.fullurl":          "https://github.com/foo/bar.git",
+			},
+		},
+		{
+			name:       "refarg with absolute subdir",
+			st:         Git("github.com/foo/bar.git", "ref:/dir/subdir/"),
+			identifier: "git://github.com/foo/bar.git#ref:dir/subdir",
+			attrs: map[string]string{
+				"git.authheadersecret": "GIT_AUTH_HEADER",
+				"git.authtokensecret":  "GIT_AUTH_TOKEN",
+				"git.fullurl":          "https://github.com/foo/bar.git",
+			},
+		},
+		{
 			name:       "refarg with override",
 			st:         Git("github.com/foo/bar.git", "ref:dir", GitRef("v1.0")),
 			identifier: "git://github.com/foo/bar.git#v1.0:dir",
